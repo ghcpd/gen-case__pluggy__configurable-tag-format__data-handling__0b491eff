@@ -1,0 +1,2878 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `cc33ff58-ede4-4b5a-bcea-2674e400aaeb`  
+> - **Started:** 4/23/2026, 1:58:24 AM  
+> - **Duration:** 3m 30s  
+> - **Exported:** 4/23/2026, 2:01:55 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_0f2829aa.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 5s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_0f2829aa.txt.**
+
+/tmp/prompt_0f2829aa.txt
+
+<details>
+<summary>51 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: pytest-dev/pluggy
+7. - Local repo: /tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo  (read & edit files here)
+8. - Docker container: bugbash-be05e079  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## Trace output formatting broken after upgrade
+12. 
+13. Hi, I just upgraded to the latest version of pluggy and noticed that the debug trace output from my pytest plugin framework looks different than before.
+14. 
+15. I have a setup where I capture trace output to verify that my plugin hooks are firing correctly. After upgrading, all my trace log assertions started failing. The trace messages used to show the tag hierarchy with colons separating the components (like how you'd expect namespaced identifiers), but now they seem to use dots instead.
+16. 
+17. For example, when I set up tracing on my plugin manager and watch the output, messages that should look like they have a hierarchical path with colon delimiters now show up with period delimiters. It's subtle but it breaks all my downstream log parsing scripts that split on the colon character to extract tag levels.
+18. 
+19. I'm running Python 3.11 on Ubuntu 22.04. I upgraded from pluggy 1.4.0 to the latest dev version. I haven't changed anything else in my environment.
+20. 
+21. My guess is that maybe something changed in the string formatting or maybe a dependency updated that changed how sequences are joined? Or possibly some localization/encoding thing? Not sure.
+22. 
+23. This is blocking my CI pipeline because I have health checks that grep through the trace logs looking for specific patterns and they all fail now. Would appreciate any guidance on whether this is intentional or a regression.
+24. 
+25. ## Setup (if needed)
+26. ```bash
+27. docker exec bugbash-be05e079 bash -c "cd /repo && pip install -e ."
+28. ```
+29. 
+30. ## Testing
+31. Files are bind-mounted — edits in /tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo are immediately visible
+32. in the container. No sync step is needed.
+33. ```bash
+34. docker exec bugbash-be05e079 bash -c "cd /repo && python3 -m pytest testing/test_tracer.py::test_simple -xvs"
+35. ```
+36. 
+37. ## Workflow
+38. 1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo.
+39.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+40. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+41. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo.
+42. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+43.    docker exec bugbash-be05e079 bash -c "cd /repo && python3 -m pytest testing/test_tracer.py::test_simple -xvs"
+44. 5. **Iterate** until all tests pass.
+45. 6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo && git diff` to output the final patch.
+46. 
+47. IMPORTANT:
+48. - Only modify files necessary to fix the bug.
+49. - Do NOT refactor or change unrelated code.
+50. - Ensure ALL existing tests still pass.
+51.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 11s</sub>
+
+### 💬 Copilot
+
+I’ve got the bug report and I’m tracing it through the source now. I’m focusing on the tracer path formatting in `src/pluggy` and keeping the change as small as possible.
+
+---
+
+<sub>⏱️ 11s</sub>
+
+### ✅ `glob`
+
+**/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo**
+
+"src/pluggy/*.py" in /tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo
+
+<details>
+<summary>7 matches</summary>
+
+```
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_result.py
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_warnings.py
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_hooks.py
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_manager.py
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/__init__.py
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_callers.py
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 11s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "trace|TagTracer|tag",
+  "path": "/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy",
+  "output_mode": "content",
+  "glob": "*.py",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>80 lines</summary>
+
+```
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_result.py:29:    __slots__ = ("_result", "_exception", "_traceback")
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_result.py:39:        # Exception __traceback__ is mutable, this keeps the original.
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_result.py:40:        self._traceback = exception.__traceback__ if exception is not None else None
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_result.py:49:            return (type(exc), exc, self._traceback)
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_result.py:59:        __tracebackhide__ = True
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_result.py:78:        self._traceback = None
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_result.py:89:        self._traceback = exception.__traceback__ if exception is not None else None
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_result.py:97:        __tracebackhide__ = True
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_result.py:99:        tb = self._traceback
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_result.py:103:            raise exc.with_traceback(tb)
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py:16:class TagTracer:
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py:18:        self._tags2proc: dict[tuple[str, ...], _Processor] = {}
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py:25:        self.tag_separator: str = "."
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py:27:    def get(self, name: str) -> TagTracerSub:
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py:28:        return TagTracerSub(self, (name,))
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py:30:    def _format_tags(self, tags: Sequence[str]) -> str:
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py:31:        """Format a sequence of tags into a display string.
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py:33:        Uses the configured tag_separator to join tag components.
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py:35:        return self.tag_separator.join(tags)
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py:37:    def _format_message(self, tags: Sequence[str], args: Sequence[object]) -> str:
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py:47:        lines = [f"{indent}{content} [{self._format_tags(tags)}]\n"]
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py:54:    def _processmessage(self, tags: tuple[str, ...], args: tuple[object, ...]) -> None:
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py:56:            self._stats[tags] = self._stats.get(tags, 0) + 1
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py:58:            self._writer(self._format_message(tags, args))
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py:60:            formatted = self._format_message(tags, args)
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py:61:            self._history.append((tags, formatted))
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py:64:        if processor := self._tags2proc.get(tags):
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py:65:            processor(tags, args)
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py:70:    def set_tag_separator(self, separator: str) -> None:
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py:71:        """Set the separator used when formatting tags in trace output.
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py:74:        for display formatting; processor tag matching is unaffected.
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py:77:            raise ValueError("tag separator must be a non-empty string")
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py:78:        self.tag_separator = separator
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py:80:    def setprocessor(self, tags: str | tuple[str, ...], processor: _Processor) -> None:
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py:81:        if isinstance(tags, str):
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py:82:            tags = tuple(tags.split(":"))
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py:84:            assert isinstance(tags, tuple)
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py:85:        self._tags2proc[tags] = processor
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py:88:        """Enable statistics collection for trace messages."""
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py:92:        """Disable statistics collection for trace messages."""
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py:98:        Returns a dict mapping tag tuples to the number of times
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py:99:        a message with those tags was processed.
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py:108:        """Set the maximum number of trace messages to keep in history.
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py:122:        self, tags: tuple[str, ...] | None = None
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py:124:        """Return the trace message history.
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py:126:        If tags is given, only return messages matching those exact tags.
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py:127:        Each entry is a tuple of (tags, formatted_message).
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py:129:        if tags is None:
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py:131:        return [(t, msg) for t, msg in self._history if t == tags]
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py:134:        """Clear the trace message history buffer."""
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py:138:class TagTracerSub:
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py:139:    def __init__(self, root: TagTracer, tags: tuple[str, ...]) -> None:
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py:141:        self.tags = tags
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py:144:        self.root._processmessage(self.tags, args)
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py:146:    def get(self, name: str) -> TagTracerSub:
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py:147:        return self.__class__(self.root, self.tags + (name,))
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_manager.py:94:    which will subsequently send debug information to the trace helper.
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_manager.py:109:        self.trace: Final[_tracing.TagTracerSub] = _tracing.TagTracer().get(
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_manager.py:454:        Returns an undo function which, when called, removes the added tracers.
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_manager.py:466:        def traced_hookexec(
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_manager.py:479:        self._inner_hookexec = traced_hookexec
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_manager.py:491:        hooktrace = self.trace.root.get("hook")
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_manager.py:492:        self.trace.root.enable_stats()
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_manager.py:497:            hooktrace.root.indent += 1
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_manager.py:498:            hooktrace(hook_name, kwargs)
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_manager.py:507:                hooktrace("finish", hook_name, "-->", outcome.get_result())
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_manager.py:508:            hooktrace.root.indent -= 1
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_manager.py:514:            self.trace.root.disable_stats()
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_manager.py:518:    def get_trace_stats(self) -> dict[tuple[str, ...], int]:
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_manager.py:519:        """Return statistics about traced hook calls.
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_manager.py:521:        Returns a dict mapping tag tuples to call counts. Only available
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_manager.py:524:        return self.trace.root.get_stats()
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_manager.py:526:    def get_trace_history(
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_manager.py:527:        self, tags: tuple[str, ...] | None = None
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_manager.py:529:        """Return the trace message history.
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_manager.py:531:        If tags is given, only return messages matching those exact tags.
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_manager.py:532:        Each entry is a tuple of (tags, formatted_message).
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_manager.py:535:        ``pm.trace.root.set_history_size(n)`` before tracing.
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_manager.py:537:        return self.trace.root.get_history(tags)
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_callers.py:93:    __tracebackhide__ = True
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 19s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py.**
+
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py
+
+<details>
+<summary>148 lines</summary>
+
+```
+1. """
+2. Tracing utils
+3. """
+4. 
+5. from __future__ import annotations
+6. 
+7. from collections.abc import Callable
+8. from collections.abc import Sequence
+9. from typing import Any
+10. 
+11. 
+12. _Writer = Callable[[str], object]
+13. _Processor = Callable[[tuple[str, ...], tuple[Any, ...]], object]
+14. 
+15. 
+16. class TagTracer:
+17.     def __init__(self) -> None:
+18.         self._tags2proc: dict[tuple[str, ...], _Processor] = {}
+19.         self._writer: _Writer | None = None
+20.         self.indent = 0
+21.         self._stats: dict[tuple[str, ...], int] = {}
+22.         self._stats_enabled: bool = False
+23.         self._history: list[tuple[tuple[str, ...], str]] = []
+24.         self._history_size: int = 0
+25.         self.tag_separator: str = "."
+26. 
+27.     def get(self, name: str) -> TagTracerSub:
+28.         return TagTracerSub(self, (name,))
+29. 
+30.     def _format_tags(self, tags: Sequence[str]) -> str:
+31.         """Format a sequence of tags into a display string.
+32. 
+33.         Uses the configured tag_separator to join tag components.
+34.         """
+35.         return self.tag_separator.join(tags)
+36. 
+37.     def _format_message(self, tags: Sequence[str], args: Sequence[object]) -> str:
+38.         if isinstance(args[-1], dict):
+39.             extra = args[-1]
+40.             args = args[:-1]
+41.         else:
+42.             extra = {}
+43. 
+44.         content = " ".join(map(str, args))
+45.         indent = "  " * self.indent
+46. 
+47.         lines = [f"{indent}{content} [{self._format_tags(tags)}]\n"]
+48. 
+49.         for name, value in extra.items():
+50.             lines.append(f"{indent}    {name}: {value}\n")
+51. 
+52.         return "".join(lines)
+53. 
+54.     def _processmessage(self, tags: tuple[str, ...], args: tuple[object, ...]) -> None:
+55.         if self._stats_enabled:
+56.             self._stats[tags] = self._stats.get(tags, 0) + 1
+57.         if self._writer is not None and args:
+58.             self._writer(self._format_message(tags, args))
+59.         if self._history_size > 0 and args:
+60.             formatted = self._format_message(tags, args)
+61.             self._history.append((tags, formatted))
+62.             if len(self._history) > self._history_size:
+63.                 self._history = self._history[-self._history_size :]
+64.         if processor := self._tags2proc.get(tags):
+65.             processor(tags, args)
+66. 
+67.     def setwriter(self, writer: _Writer | None) -> None:
+68.         self._writer = writer
+69. 
+70.     def set_tag_separator(self, separator: str) -> None:
+71.         """Set the separator used when formatting tags in trace output.
+72. 
+73.         The default separator is ``"."``. The separator is only used
+74.         for display formatting; processor tag matching is unaffected.
+75.         """
+76.         if not separator:
+77.             raise ValueError("tag separator must be a non-empty string")
+78.         self.tag_separator = separator
+79. 
+80.     def setprocessor(self, tags: str | tuple[str, ...], processor: _Processor) -> None:
+81.         if isinstance(tags, str):
+82.             tags = tuple(tags.split(":"))
+83.         else:
+84.             assert isinstance(tags, tuple)
+85.         self._tags2proc[tags] = processor
+86. 
+87.     def enable_stats(self) -> None:
+88.         """Enable statistics collection for trace messages."""
+89.         self._stats_enabled = True
+90. 
+91.     def disable_stats(self) -> None:
+92.         """Disable statistics collection for trace messages."""
+93.         self._stats_enabled = False
+94. 
+95.     def get_stats(self) -> dict[tuple[str, ...], int]:
+96.         """Return a copy of the current message statistics.
+97. 
+98.         Returns a dict mapping tag tuples to the number of times
+99.         a message with those tags was processed.
+100.         """
+101.         return dict(self._stats)
+102. 
+103.     def reset_stats(self) -> None:
+104.         """Reset all collected statistics."""
+105.         self._stats.clear()
+106. 
+107.     def set_history_size(self, size: int) -> None:
+108.         """Set the maximum number of trace messages to keep in history.
+109. 
+110.         A size of 0 disables history collection. When the buffer is full,
+111.         the oldest messages are discarded.
+112.         """
+113.         if size < 0:
+114.             raise ValueError("history size must be non-negative")
+115.         self._history_size = size
+116.         if size == 0:
+117.             self._history.clear()
+118.         elif len(self._history) > size:
+119.             self._history = self._history[-size:]
+120. 
+121.     def get_history(
+122.         self, tags: tuple[str, ...] | None = None
+123.     ) -> list[tuple[tuple[str, ...], str]]:
+124.         """Return the trace message history.
+125. 
+126.         If tags is given, only return messages matching those exact tags.
+127.         Each entry is a tuple of (tags, formatted_message).
+128.         """
+129.         if tags is None:
+130.             return list(self._history)
+131.         return [(t, msg) for t, msg in self._history if t == tags]
+132. 
+133.     def clear_history(self) -> None:
+134.         """Clear the trace message history buffer."""
+135.         self._history.clear()
+136. 
+137. 
+138. class TagTracerSub:
+139.     def __init__(self, root: TagTracer, tags: tuple[str, ...]) -> None:
+140.         self.root = root
+141.         self.tags = tags
+142. 
+143.     def __call__(self, *args: object) -> None:
+144.         self.root._processmessage(self.tags, args)
+145. 
+146.     def get(self, name: str) -> TagTracerSub:
+147.         return self.__class__(self.root, self.tags + (name,))
+148.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 19s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_manager.py.**
+
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_manager.py (lines 1-220)
+
+<details>
+<summary>220 lines</summary>
+
+```
+1. from __future__ import annotations
+2. 
+3. from collections.abc import Callable
+4. from collections.abc import Iterable
+5. from collections.abc import Mapping
+6. from collections.abc import Sequence
+7. import inspect
+8. import types
+9. from typing import Any
+10. from typing import cast
+11. from typing import Final
+12. from typing import TYPE_CHECKING
+13. from typing import TypeAlias
+14. import warnings
+15. 
+16. from . import _tracing
+17. from ._callers import _multicall
+18. from ._hooks import _HookImplFunction
+19. from ._hooks import _Namespace
+20. from ._hooks import _Plugin
+21. from ._hooks import _SubsetHookCaller
+22. from ._hooks import HookCaller
+23. from ._hooks import HookImpl
+24. from ._hooks import HookimplOpts
+25. from ._hooks import HookRelay
+26. from ._hooks import HookspecOpts
+27. from ._hooks import normalize_hookimpl_opts
+28. from ._result import Result
+29. 
+30. 
+31. if TYPE_CHECKING:
+32.     # importtlib.metadata import is slow, defer it.
+33.     import importlib.metadata
+34. 
+35. 
+36. _BeforeTrace: TypeAlias = Callable[[str, Sequence[HookImpl], Mapping[str, Any]], None]
+37. _AfterTrace: TypeAlias = Callable[
+38.     [Result[Any], str, Sequence[HookImpl], Mapping[str, Any]], None
+39. ]
+40. 
+41. 
+42. def _warn_for_function(warning: Warning, function: Callable[..., object]) -> None:
+43.     func = cast(types.FunctionType, function)
+44.     warnings.warn_explicit(
+45.         warning,
+46.         type(warning),
+47.         lineno=func.__code__.co_firstlineno,
+48.         filename=func.__code__.co_filename,
+49.     )
+50. 
+51. 
+52. class PluginValidationError(Exception):
+53.     """Plugin failed validation.
+54. 
+55.     :param plugin: The plugin which failed validation.
+56.     :param message: Error message.
+57.     """
+58. 
+59.     def __init__(self, plugin: _Plugin, message: str) -> None:
+60.         super().__init__(message)
+61.         #: The plugin which failed validation.
+62.         self.plugin = plugin
+63. 
+64. 
+65. class DistFacade:
+66.     """Emulate a pkg_resources Distribution"""
+67. 
+68.     def __init__(self, dist: importlib.metadata.Distribution) -> None:
+69.         self._dist = dist
+70. 
+71.     @property
+72.     def project_name(self) -> str:
+73.         name: str = self.metadata["name"]
+74.         return name
+75. 
+76.     def __getattr__(self, attr: str, default: Any | None = None) -> Any:
+77.         return getattr(self._dist, attr, default)
+78. 
+79.     def __dir__(self) -> list[str]:
+80.         return sorted(dir(self._dist) + ["_dist", "project_name"])
+81. 
+82. 
+83. class PluginManager:
+84.     """Core class which manages registration of plugin objects and 1:N hook
+85.     calling.
+86. 
+87.     You can register new hooks by calling :meth:`add_hookspecs(module_or_class)
+88.     <PluginManager.add_hookspecs>`.
+89. 
+90.     You can register plugin objects (which contain hook implementations) by
+91.     calling :meth:`register(plugin) <PluginManager.register>`.
+92. 
+93.     For debugging purposes you can call :meth:`PluginManager.enable_tracing`
+94.     which will subsequently send debug information to the trace helper.
+95. 
+96.     :param project_name:
+97.         The short project name. Prefer snake case. Make sure it's unique!
+98.     """
+99. 
+100.     def __init__(self, project_name: str) -> None:
+101.         #: The project name.
+102.         self.project_name: Final = project_name
+103.         self._name2plugin: Final[dict[str, _Plugin]] = {}
+104.         self._plugin_distinfo: Final[list[tuple[_Plugin, DistFacade]]] = []
+105.         #: The "hook relay", used to call a hook on all registered plugins.
+106.         #: See :ref:`calling`.
+107.         self.hook: Final = HookRelay()
+108.         #: The tracing entry point. See :ref:`tracing`.
+109.         self.trace: Final[_tracing.TagTracerSub] = _tracing.TagTracer().get(
+110.             "pluginmanage"
+111.         )
+112.         self._inner_hookexec = _multicall
+113. 
+114.     def _hookexec(
+115.         self,
+116.         hook_name: str,
+117.         methods: Sequence[HookImpl],
+118.         kwargs: Mapping[str, object],
+119.         firstresult: bool,
+120.     ) -> object | list[object]:
+121.         # called from all hookcaller instances.
+122.         # enable_tracing will set its own wrapping function at self._inner_hookexec
+123.         return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
+124. 
+125.     def register(self, plugin: _Plugin, name: str | None = None) -> str | None:
+126.         """Register a plugin and return its name.
+127. 
+128.         :param name:
+129.             The name under which to register the plugin. If not specified, a
+130.             name is generated using :func:`get_canonical_name`.
+131. 
+132.         :returns:
+133.             The plugin name. If the name is blocked from registering, returns
+134.             ``None``.
+135. 
+136.         If the plugin is already registered, raises a :exc:`ValueError`.
+137.         """
+138.         plugin_name = name or self.get_canonical_name(plugin)
+139. 
+140.         if plugin_name in self._name2plugin:
+141.             if self._name2plugin.get(plugin_name, -1) is None:
+142.                 return None  # blocked plugin, return None to indicate no registration
+143.             raise ValueError(
+144.                 "Plugin name already registered: "
+145.                 f"{plugin_name}={plugin}\n{self._name2plugin}"
+146.             )
+147. 
+148.         if plugin in self._name2plugin.values():
+149.             raise ValueError(
+150.                 "Plugin already registered under a different name: "
+151.                 f"{plugin_name}={plugin}\n{self._name2plugin}"
+152.             )
+153. 
+154.         # XXX if an error happens we should make sure no state has been
+155.         # changed at point of return
+156.         self._name2plugin[plugin_name] = plugin
+157. 
+158.         # register matching hook implementations of the plugin
+159.         for name in dir(plugin):
+160.             hookimpl_opts = self.parse_hookimpl_opts(plugin, name)
+161.             if hookimpl_opts is not None:
+162.                 normalize_hookimpl_opts(hookimpl_opts)
+163.                 method: _HookImplFunction[object] = getattr(plugin, name)
+164.                 hookimpl = HookImpl(plugin, plugin_name, method, hookimpl_opts)
+165.                 name = hookimpl_opts.get("specname") or name
+166.                 hook: HookCaller | None = getattr(self.hook, name, None)
+167.                 if hook is None:
+168.                     hook = HookCaller(name, self._hookexec)
+169.                     setattr(self.hook, name, hook)
+170.                 elif hook.has_spec():
+171.                     self._verify_hook(hook, hookimpl)
+172.                     hook._maybe_apply_history(hookimpl)
+173.                 hook._add_hookimpl(hookimpl)
+174.         return plugin_name
+175. 
+176.     def parse_hookimpl_opts(self, plugin: _Plugin, name: str) -> HookimplOpts | None:
+177.         """Try to obtain a hook implementation from an item with the given name
+178.         in the given plugin which is being searched for hook impls.
+179. 
+180.         :returns:
+181.             The parsed hookimpl options, or None to skip the given item.
+182. 
+183.         This method can be overridden by ``PluginManager`` subclasses to
+184.         customize how hook implementation are picked up. By default, returns the
+185.         options for items decorated with :class:`HookimplMarker`.
+186.         """
+187.         method: object = getattr(plugin, name)
+188.         if not inspect.isroutine(method):
+189.             return None
+190.         try:
+191.             res: HookimplOpts | None = getattr(
+192.                 method, self.project_name + "_impl", None
+193.             )
+194.         except Exception:  # pragma: no cover
+195.             res = {}  # type: ignore[assignment] #pragma: no cover
+196.         if res is not None and not isinstance(res, dict):
+197.             # false positive
+198.             res = None  # type:ignore[unreachable] #pragma: no cover
+199.         return res
+200. 
+201.     def unregister(
+202.         self, plugin: _Plugin | None = None, name: str | None = None
+203.     ) -> Any | None:
+204.         """Unregister a plugin and all of its hook implementations.
+205. 
+206.         The plugin can be specified either by the plugin object or the plugin
+207.         name. If both are specified, they must agree.
+208. 
+209.         Returns the unregistered plugin, or ``None`` if not found.
+210.         """
+211.         if name is None:
+212.             assert plugin is not None, "one of name or plugin needs to be specified"
+213.             name = self.get_name(plugin)
+214.             assert name is not None, "plugin is not registered"
+215. 
+216.         if plugin is None:
+217.             plugin = self.get_plugin(name)
+218.             if plugin is None:
+219.                 return None
+220.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 19s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_manager.py.**
+
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_manager.py (lines 430-560)
+
+<details>
+<summary>125 lines</summary>
+
+```
+430.     def list_name_plugin(self) -> list[tuple[str, _Plugin]]:
+431.         """Return a list of (name, plugin) pairs for all registered plugins."""
+432.         return list(self._name2plugin.items())
+433. 
+434.     def get_hookcallers(self, plugin: _Plugin) -> list[HookCaller] | None:
+435.         """Get all hook callers for the specified plugin.
+436. 
+437.         :returns:
+438.             The hook callers, or ``None`` if ``plugin`` is not registered in
+439.             this plugin manager.
+440.         """
+441.         if self.get_name(plugin) is None:
+442.             return None
+443.         hookcallers = []
+444.         for hookcaller in self.hook.__dict__.values():
+445.             if any(impl.plugin is plugin for impl in hookcaller.get_hookimpls()):
+446.                 hookcallers.append(hookcaller)
+447.         return hookcallers
+448. 
+449.     def add_hookcall_monitoring(
+450.         self, before: _BeforeTrace, after: _AfterTrace
+451.     ) -> Callable[[], None]:
+452.         """Add before/after tracing functions for all hooks.
+453. 
+454.         Returns an undo function which, when called, removes the added tracers.
+455. 
+456.         ``before(hook_name, hook_impls, kwargs)`` will be called ahead
+457.         of all hook calls and receive a hookcaller instance, a list
+458.         of HookImpl instances and the keyword arguments for the hook call.
+459. 
+460.         ``after(outcome, hook_name, hook_impls, kwargs)`` receives the
+461.         same arguments as ``before`` but also a :class:`~pluggy.Result` object
+462.         which represents the result of the overall hook call.
+463.         """
+464.         oldcall = self._inner_hookexec
+465. 
+466.         def traced_hookexec(
+467.             hook_name: str,
+468.             hook_impls: Sequence[HookImpl],
+469.             caller_kwargs: Mapping[str, object],
+470.             firstresult: bool,
+471.         ) -> object | list[object]:
+472.             before(hook_name, hook_impls, caller_kwargs)
+473.             outcome = Result.from_call(
+474.                 lambda: oldcall(hook_name, hook_impls, caller_kwargs, firstresult)
+475.             )
+476.             after(outcome, hook_name, hook_impls, caller_kwargs)
+477.             return outcome.get_result()
+478. 
+479.         self._inner_hookexec = traced_hookexec
+480. 
+481.         def undo() -> None:
+482.             self._inner_hookexec = oldcall
+483. 
+484.         return undo
+485. 
+486.     def enable_tracing(self) -> Callable[[], None]:
+487.         """Enable tracing of hook calls.
+488. 
+489.         Returns an undo function which, when called, removes the added tracing.
+490.         """
+491.         hooktrace = self.trace.root.get("hook")
+492.         self.trace.root.enable_stats()
+493. 
+494.         def before(
+495.             hook_name: str, methods: Sequence[HookImpl], kwargs: Mapping[str, object]
+496.         ) -> None:
+497.             hooktrace.root.indent += 1
+498.             hooktrace(hook_name, kwargs)
+499. 
+500.         def after(
+501.             outcome: Result[object],
+502.             hook_name: str,
+503.             methods: Sequence[HookImpl],
+504.             kwargs: Mapping[str, object],
+505.         ) -> None:
+506.             if outcome.exception is None:
+507.                 hooktrace("finish", hook_name, "-->", outcome.get_result())
+508.             hooktrace.root.indent -= 1
+509. 
+510.         undo_monitoring = self.add_hookcall_monitoring(before, after)
+511. 
+512.         def undo() -> None:
+513.             undo_monitoring()
+514.             self.trace.root.disable_stats()
+515. 
+516.         return undo
+517. 
+518.     def get_trace_stats(self) -> dict[tuple[str, ...], int]:
+519.         """Return statistics about traced hook calls.
+520. 
+521.         Returns a dict mapping tag tuples to call counts. Only available
+522.         when tracing is enabled via :meth:`enable_tracing`.
+523.         """
+524.         return self.trace.root.get_stats()
+525. 
+526.     def get_trace_history(
+527.         self, tags: tuple[str, ...] | None = None
+528.     ) -> list[tuple[tuple[str, ...], str]]:
+529.         """Return the trace message history.
+530. 
+531.         If tags is given, only return messages matching those exact tags.
+532.         Each entry is a tuple of (tags, formatted_message).
+533. 
+534.         History must be enabled by calling
+535.         ``pm.trace.root.set_history_size(n)`` before tracing.
+536.         """
+537.         return self.trace.root.get_history(tags)
+538. 
+539.     def subset_hook_caller(
+540.         self, name: str, remove_plugins: Iterable[_Plugin]
+541.     ) -> HookCaller:
+542.         """Return a proxy :class:`~pluggy.HookCaller` instance for the named
+543.         method which manages calls to all registered plugins except the ones
+544.         from remove_plugins."""
+545.         orig: HookCaller = getattr(self.hook, name)
+546.         plugins_to_remove = {plug for plug in remove_plugins if hasattr(plug, name)}
+547.         if plugins_to_remove:
+548.             return _SubsetHookCaller(orig, plugins_to_remove)
+549.         return orig
+550. 
+551. 
+552. def _formatdef(func: Callable[..., object]) -> str:
+553.     return f"{func.__name__}{inspect.signature(func)}"
+554.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 19s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_hooks.py.**
+
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_hooks.py (lines 1-220)
+
+<details>
+<summary>220 lines</summary>
+
+```
+1. """
+2. Internal hook annotation, representation and calling machinery.
+3. """
+4. 
+5. from __future__ import annotations
+6. 
+7. from collections.abc import Callable
+8. from collections.abc import Generator
+9. from collections.abc import Mapping
+10. from collections.abc import Sequence
+11. from collections.abc import Set
+12. import inspect
+13. import sys
+14. from types import ModuleType
+15. from typing import Any
+16. from typing import Final
+17. from typing import final
+18. from typing import overload
+19. from typing import TYPE_CHECKING
+20. from typing import TypeAlias
+21. from typing import TypedDict
+22. from typing import TypeVar
+23. import warnings
+24. 
+25. from ._result import Result
+26. 
+27. 
+28. _T = TypeVar("_T")
+29. _F = TypeVar("_F", bound=Callable[..., object])
+30. 
+31. _Namespace: TypeAlias = ModuleType | type
+32. _Plugin: TypeAlias = object
+33. _HookExec: TypeAlias = Callable[
+34.     [str, Sequence["HookImpl"], Mapping[str, object], bool],
+35.     object | list[object],
+36. ]
+37. _HookImplFunction: TypeAlias = Callable[..., _T | Generator[None, Result[_T], None]]
+38. 
+39. 
+40. class HookspecOpts(TypedDict):
+41.     """Options for a hook specification."""
+42. 
+43.     #: Whether the hook is :ref:`first result only <firstresult>`.
+44.     firstresult: bool
+45.     #: Whether the hook is :ref:`historic <historic>`.
+46.     historic: bool
+47.     #: Whether the hook :ref:`warns when implemented <warn_on_impl>`.
+48.     warn_on_impl: Warning | None
+49.     #: Whether the hook warns when :ref:`certain arguments are requested
+50.     #: <warn_on_impl>`.
+51.     #:
+52.     #: .. versionadded:: 1.5
+53.     warn_on_impl_args: Mapping[str, Warning] | None
+54. 
+55. 
+56. class HookimplOpts(TypedDict):
+57.     """Options for a hook implementation."""
+58. 
+59.     #: Whether the hook implementation is a :ref:`wrapper <hookwrapper>`.
+60.     wrapper: bool
+61.     #: Whether the hook implementation is an :ref:`old-style wrapper
+62.     #: <old_style_hookwrappers>`.
+63.     hookwrapper: bool
+64.     #: Whether validation against a hook specification is :ref:`optional
+65.     #: <optionalhook>`.
+66.     optionalhook: bool
+67.     #: Whether to try to order this hook implementation :ref:`first
+68.     #: <callorder>`.
+69.     tryfirst: bool
+70.     #: Whether to try to order this hook implementation :ref:`last
+71.     #: <callorder>`.
+72.     trylast: bool
+73.     #: The name of the hook specification to match, see :ref:`specname`.
+74.     specname: str | None
+75. 
+76. 
+77. @final
+78. class HookspecMarker:
+79.     """Decorator for marking functions as hook specifications.
+80. 
+81.     Instantiate it with a project_name to get a decorator.
+82.     Calling :meth:`PluginManager.add_hookspecs` later will discover all marked
+83.     functions if the :class:`PluginManager` uses the same project name.
+84.     """
+85. 
+86.     __slots__ = ("project_name",)
+87. 
+88.     def __init__(self, project_name: str) -> None:
+89.         self.project_name: Final = project_name
+90. 
+91.     @overload
+92.     def __call__(
+93.         self,
+94.         function: _F,
+95.         firstresult: bool = False,
+96.         historic: bool = False,
+97.         warn_on_impl: Warning | None = None,
+98.         warn_on_impl_args: Mapping[str, Warning] | None = None,
+99.     ) -> _F: ...
+100. 
+101.     @overload  # noqa: F811
+102.     def __call__(  # noqa: F811
+103.         self,
+104.         function: None = ...,
+105.         firstresult: bool = ...,
+106.         historic: bool = ...,
+107.         warn_on_impl: Warning | None = ...,
+108.         warn_on_impl_args: Mapping[str, Warning] | None = ...,
+109.     ) -> Callable[[_F], _F]: ...
+110. 
+111.     def __call__(  # noqa: F811
+112.         self,
+113.         function: _F | None = None,
+114.         firstresult: bool = False,
+115.         historic: bool = False,
+116.         warn_on_impl: Warning | None = None,
+117.         warn_on_impl_args: Mapping[str, Warning] | None = None,
+118.     ) -> _F | Callable[[_F], _F]:
+119.         """If passed a function, directly sets attributes on the function
+120.         which will make it discoverable to :meth:`PluginManager.add_hookspecs`.
+121. 
+122.         If passed no function, returns a decorator which can be applied to a
+123.         function later using the attributes supplied.
+124. 
+125.         :param firstresult:
+126.             If ``True``, the 1:N hook call (N being the number of registered
+127.             hook implementation functions) will stop at I<=N when the I'th
+128.             function returns a non-``None`` result. See :ref:`firstresult`.
+129. 
+130.         :param historic:
+131.             If ``True``, every call to the hook will be memorized and replayed
+132.             on plugins registered after the call was made. See :ref:`historic`.
+133. 
+134.         :param warn_on_impl:
+135.             If given, every implementation of this hook will trigger the given
+136.             warning. See :ref:`warn_on_impl`.
+137. 
+138.         :param warn_on_impl_args:
+139.             If given, every implementation of this hook which requests one of
+140.             the arguments in the dict will trigger the corresponding warning.
+141.             See :ref:`warn_on_impl`.
+142. 
+143.             .. versionadded:: 1.5
+144.         """
+145. 
+146.         def setattr_hookspec_opts(func: _F) -> _F:
+147.             if historic and firstresult:
+148.                 raise ValueError("cannot have a historic firstresult hook")
+149.             opts: HookspecOpts = {
+150.                 "firstresult": firstresult,
+151.                 "historic": historic,
+152.                 "warn_on_impl": warn_on_impl,
+153.                 "warn_on_impl_args": warn_on_impl_args,
+154.             }
+155.             setattr(func, self.project_name + "_spec", opts)
+156.             return func
+157. 
+158.         if function is not None:
+159.             return setattr_hookspec_opts(function)
+160.         else:
+161.             return setattr_hookspec_opts
+162. 
+163. 
+164. @final
+165. class HookimplMarker:
+166.     """Decorator for marking functions as hook implementations.
+167. 
+168.     Instantiate it with a ``project_name`` to get a decorator.
+169.     Calling :meth:`PluginManager.register` later will discover all marked
+170.     functions if the :class:`PluginManager` uses the same project name.
+171.     """
+172. 
+173.     __slots__ = ("project_name",)
+174. 
+175.     def __init__(self, project_name: str) -> None:
+176.         self.project_name: Final = project_name
+177. 
+178.     @overload
+179.     def __call__(
+180.         self,
+181.         function: _F,
+182.         hookwrapper: bool = ...,
+183.         optionalhook: bool = ...,
+184.         tryfirst: bool = ...,
+185.         trylast: bool = ...,
+186.         specname: str | None = ...,
+187.         wrapper: bool = ...,
+188.     ) -> _F: ...
+189. 
+190.     @overload  # noqa: F811
+191.     def __call__(  # noqa: F811
+192.         self,
+193.         function: None = ...,
+194.         hookwrapper: bool = ...,
+195.         optionalhook: bool = ...,
+196.         tryfirst: bool = ...,
+197.         trylast: bool = ...,
+198.         specname: str | None = ...,
+199.         wrapper: bool = ...,
+200.     ) -> Callable[[_F], _F]: ...
+201. 
+202.     def __call__(  # noqa: F811
+203.         self,
+204.         function: _F | None = None,
+205.         hookwrapper: bool = False,
+206.         optionalhook: bool = False,
+207.         tryfirst: bool = False,
+208.         trylast: bool = False,
+209.         specname: str | None = None,
+210.         wrapper: bool = False,
+211.     ) -> _F | Callable[[_F], _F]:
+212.         """If passed a function, directly sets attributes on the function
+213.         which will make it discoverable to :meth:`PluginManager.register`.
+214. 
+215.         If passed no function, returns a decorator which can be applied to a
+216.         function later using the attributes supplied.
+217. 
+218.         :param optionalhook:
+219.             If ``True``, a missing matching hook specification will not result
+220.             in an error (by default it is an error if no matching spec is
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 19s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_callers.py.**
+
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_callers.py (lines 1-220)
+
+<details>
+<summary>175 lines</summary>
+
+```
+1. """
+2. Call loop machinery
+3. """
+4. 
+5. from __future__ import annotations
+6. 
+7. from collections.abc import Generator
+8. from collections.abc import Mapping
+9. from collections.abc import Sequence
+10. from typing import cast
+11. from typing import NoReturn
+12. from typing import TYPE_CHECKING
+13. from typing import TypeAlias
+14. import warnings
+15. 
+16. from ._hooks import HookImpl
+17. from ._result import HookCallError
+18. from ._result import Result
+19. from ._warnings import PluggyTeardownRaisedWarning
+20. 
+21. 
+22. # Need to distinguish between old- and new-style hook wrappers.
+23. # Wrapping with a tuple is the fastest type-safe way I found to do it.
+24. Teardown: TypeAlias = Generator[None, object, object]
+25. 
+26. 
+27. def run_old_style_hookwrapper(
+28.     hook_impl: HookImpl, hook_name: str, args: Sequence[object]
+29. ) -> Teardown:
+30.     """
+31.     backward compatibility wrapper to run a old style hookwrapper as a wrapper
+32.     """
+33.     if TYPE_CHECKING:
+34.         teardown = cast(Teardown, hook_impl.function(*args))
+35.     else:
+36.         teardown = hook_impl.function(*args)
+37.     try:
+38.         next(teardown)
+39.     except StopIteration:
+40.         _raise_wrapfail(teardown, "did not yield")
+41.     try:
+42.         res = yield
+43.         result = Result(res, None)
+44.     except BaseException as exc:
+45.         result = Result(None, exc)
+46.     try:
+47.         teardown.send(result)
+48.     except StopIteration:
+49.         pass
+50.     except BaseException as e:
+51.         _warn_teardown_exception(hook_name, hook_impl, e)
+52.         raise
+53.     else:
+54.         _raise_wrapfail(teardown, "has second yield")
+55.     finally:
+56.         teardown.close()
+57.     return result.get_result()
+58. 
+59. 
+60. def _raise_wrapfail(
+61.     wrap_controller: Generator[None, object, object],
+62.     msg: str,
+63. ) -> NoReturn:
+64.     co = wrap_controller.gi_code  # type: ignore[attr-defined]
+65.     raise RuntimeError(
+66.         f"wrap_controller at {co.co_name!r} {co.co_filename}:{co.co_firstlineno} {msg}"
+67.     )
+68. 
+69. 
+70. def _warn_teardown_exception(
+71.     hook_name: str, hook_impl: HookImpl, e: BaseException
+72. ) -> None:
+73.     msg = (
+74.         f"A plugin raised an exception during an old-style hookwrapper teardown.\n"
+75.         f"Plugin: {hook_impl.plugin_name}, Hook: {hook_name}\n"
+76.         f"{type(e).__name__}: {e}\n"
+77.         f"For more information see https://pluggy.readthedocs.io/en/stable/api_reference.html#pluggy.PluggyTeardownRaisedWarning"  # noqa: E501
+78.     )
+79.     warnings.warn(PluggyTeardownRaisedWarning(msg), stacklevel=6)
+80. 
+81. 
+82. def _multicall(
+83.     hook_name: str,
+84.     hook_impls: Sequence[HookImpl],
+85.     caller_kwargs: Mapping[str, object],
+86.     firstresult: bool,
+87. ) -> object | list[object]:
+88.     """Execute a call into multiple python functions/methods and return the
+89.     result(s).
+90. 
+91.     ``caller_kwargs`` comes from HookCaller.__call__().
+92.     """
+93.     __tracebackhide__ = True
+94.     results: list[object] = []
+95.     exception = None
+96.     teardowns: list[Teardown] = []
+97.     try:  # run impl and wrapper setup functions in a loop
+98.         for hook_impl in reversed(hook_impls):
+99.             try:
+100.                 args = [caller_kwargs[argname] for argname in hook_impl.argnames]
+101.             except KeyError as e:
+102.                 raise HookCallError(
+103.                     f"hook call must provide argument {e.args[0]!r}"
+104.                 ) from e
+105. 
+106.             if hook_impl.hookwrapper:
+107.                 function_gen = run_old_style_hookwrapper(hook_impl, hook_name, args)
+108. 
+109.                 next(function_gen)  # first yield
+110.                 teardowns.append(function_gen)
+111. 
+112.             elif hook_impl.wrapper:
+113.                 res = hook_impl.function(*args)
+114.                 # If this cast is not valid, a type error is raised below,
+115.                 # which is the desired response.
+116.                 if TYPE_CHECKING:
+117.                     function_gen = cast(Generator[None, object, object], res)
+118.                 else:
+119.                     function_gen = res
+120.                 try:
+121.                     next(function_gen)  # first yield
+122.                 except StopIteration:
+123.                     _raise_wrapfail(function_gen, "did not yield")
+124.                 teardowns.append(function_gen)
+125.             else:
+126.                 res = hook_impl.function(*args)
+127.                 if res is not None:
+128.                     results.append(res)
+129.                     if firstresult:  # halt further impl calls
+130.                         break
+131.     except BaseException as exc:
+132.         exception = exc
+133.     finally:
+134.         if firstresult:  # first result hooks return a single value
+135.             result = results[0] if results else None
+136.         else:
+137.             result = results
+138. 
+139.         # run all wrapper post-yield blocks
+140.         for teardown in reversed(teardowns):
+141.             try:
+142.                 if exception is not None:
+143.                     try:
+144.                         teardown.throw(exception)
+145.                     except RuntimeError as re:
+146.                         # StopIteration from generator causes RuntimeError
+147.                         # even for coroutine usage - see #544
+148.                         if (
+149.                             isinstance(exception, StopIteration)
+150.                             and re.__cause__ is exception
+151.                         ):
+152.                             teardown.close()
+153.                             continue
+154.                         else:
+155.                             raise
+156.                 else:
+157.                     teardown.send(result)
+158.                 # Following is unreachable for a well behaved hook wrapper.
+159.                 # Try to force finalizers otherwise postponed till GC action.
+160.                 # Note: close() may raise if generator handles GeneratorExit.
+161.                 teardown.close()
+162.             except StopIteration as si:
+163.                 result = si.value
+164.                 exception = None
+165.                 continue
+166.             except BaseException as e:
+167.                 exception = e
+168.                 continue
+169.             _raise_wrapfail(teardown, "has second yield")
+170. 
+171.     if exception is not None:
+172.         raise exception
+173.     else:
+174.         return result
+175.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 19s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_result.py.**
+
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_result.py (lines 1-220)
+
+<details>
+<summary>108 lines</summary>
+
+```
+1. """
+2. Hook wrapper "result" utilities.
+3. """
+4. 
+5. from __future__ import annotations
+6. 
+7. from collections.abc import Callable
+8. from types import TracebackType
+9. from typing import cast
+10. from typing import final
+11. from typing import Generic
+12. from typing import TypeAlias
+13. from typing import TypeVar
+14. 
+15. 
+16. _ExcInfo: TypeAlias = tuple[type[BaseException], BaseException, TracebackType | None]
+17. ResultType = TypeVar("ResultType")
+18. 
+19. 
+20. class HookCallError(Exception):
+21.     """Hook was called incorrectly."""
+22. 
+23. 
+24. @final
+25. class Result(Generic[ResultType]):
+26.     """An object used to inspect and set the result in a :ref:`hook wrapper
+27.     <hookwrappers>`."""
+28. 
+29.     __slots__ = ("_result", "_exception", "_traceback")
+30. 
+31.     def __init__(
+32.         self,
+33.         result: ResultType | None,
+34.         exception: BaseException | None,
+35.     ) -> None:
+36.         """:meta private:"""
+37.         self._result = result
+38.         self._exception = exception
+39.         # Exception __traceback__ is mutable, this keeps the original.
+40.         self._traceback = exception.__traceback__ if exception is not None else None
+41. 
+42.     @property
+43.     def excinfo(self) -> _ExcInfo | None:
+44.         """:meta private:"""
+45.         exc = self._exception
+46.         if exc is None:
+47.             return None
+48.         else:
+49.             return (type(exc), exc, self._traceback)
+50. 
+51.     @property
+52.     def exception(self) -> BaseException | None:
+53.         """:meta private:"""
+54.         return self._exception
+55. 
+56.     @classmethod
+57.     def from_call(cls, func: Callable[[], ResultType]) -> Result[ResultType]:
+58.         """:meta private:"""
+59.         __tracebackhide__ = True
+60.         result = exception = None
+61.         try:
+62.             result = func()
+63.         except BaseException as exc:
+64.             exception = exc
+65.         return cls(result, exception)
+66. 
+67.     def force_result(self, result: ResultType) -> None:
+68.         """Force the result(s) to ``result``.
+69. 
+70.         If the hook was marked as a ``firstresult`` a single value should
+71.         be set, otherwise set a (modified) list of results. Any exceptions
+72.         found during invocation will be deleted.
+73. 
+74.         This overrides any previous result or exception.
+75.         """
+76.         self._result = result
+77.         self._exception = None
+78.         self._traceback = None
+79. 
+80.     def force_exception(self, exception: BaseException) -> None:
+81.         """Force the result to fail with ``exception``.
+82. 
+83.         This overrides any previous result or exception.
+84. 
+85.         .. versionadded:: 1.1.0
+86.         """
+87.         self._result = None
+88.         self._exception = exception
+89.         self._traceback = exception.__traceback__ if exception is not None else None
+90. 
+91.     def get_result(self) -> ResultType:
+92.         """Get the result(s) for this hook call.
+93. 
+94.         If the hook was marked as a ``firstresult`` only a single value
+95.         will be returned, otherwise a list of results.
+96.         """
+97.         __tracebackhide__ = True
+98.         exc = self._exception
+99.         tb = self._traceback
+100.         if exc is None:
+101.             return cast(ResultType, self._result)
+102.         else:
+103.             raise exc.with_traceback(tb)
+104. 
+105. 
+106. # Historical name (pluggy<=1.2), kept for backward compatibility.
+107. _Result = Result
+108.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 19s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_warnings.py.**
+
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_warnings.py (lines 1-220)
+
+<details>
+<summary>28 lines</summary>
+
+```
+1. from typing import final
+2. 
+3. 
+4. class PluggyWarning(UserWarning):
+5.     """Base class for all warnings emitted by pluggy."""
+6. 
+7.     __module__ = "pluggy"
+8. 
+9. 
+10. @final
+11. class PluggyTeardownRaisedWarning(PluggyWarning):
+12.     """A plugin raised an exception during an :ref:`old-style hookwrapper
+13.     <old_style_hookwrappers>` teardown.
+14. 
+15.     Such exceptions are not handled by pluggy, and may cause subsequent
+16.     teardowns to be executed at unexpected times, or be skipped entirely.
+17. 
+18.     This is an issue in the plugin implementation.
+19. 
+20.     If the exception is unintended, fix the underlying cause.
+21. 
+22.     If the exception is intended, switch to :ref:`new-style hook wrappers
+23.     <hookwrappers>`, or use :func:`result.force_exception()
+24.     <pluggy.Result.force_exception>` to set the exception instead of raising.
+25.     """
+26. 
+27.     __module__ = "pluggy"
+28.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 19s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/__init__.py.**
+
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/__init__.py (lines 1-220)
+
+<details>
+<summary>39 lines</summary>
+
+```
+1. __all__ = [
+2.     "__version__",
+3.     "PluginManager",
+4.     "PluginValidationError",
+5.     "HookCaller",
+6.     "HookCallError",
+7.     "HookspecOpts",
+8.     "HookimplOpts",
+9.     "HookImpl",
+10.     "HookRelay",
+11.     "HookspecMarker",
+12.     "HookimplMarker",
+13.     "Result",
+14.     "PluggyWarning",
+15.     "PluggyTeardownRaisedWarning",
+16. ]
+17. from ._hooks import HookCaller
+18. from ._hooks import HookImpl
+19. from ._hooks import HookimplMarker
+20. from ._hooks import HookimplOpts
+21. from ._hooks import HookRelay
+22. from ._hooks import HookspecMarker
+23. from ._hooks import HookspecOpts
+24. from ._manager import PluginManager
+25. from ._manager import PluginValidationError
+26. from ._result import HookCallError
+27. from ._result import Result
+28. from ._warnings import PluggyTeardownRaisedWarning
+29. from ._warnings import PluggyWarning
+30. 
+31. 
+32. def __getattr__(name: str) -> str:
+33.     if name == "__version__":
+34.         from importlib.metadata import version
+35. 
+36.         return version("pluggy")
+37. 
+38.     raise AttributeError(f"module {__name__} has no attribute {name!r}")
+39.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 29s</sub>
+
+### 💬 Copilot
+
+I found the likely regression: `TagTracer` now defaults to `"."`, while the rest of the tracer API still treats colon-separated tags as canonical. I’m checking for any related surface area before patching that default back into alignment.
+
+---
+
+<sub>⏱️ 29s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "set_tag_separator|tag_separator|pluginmanage:|\\[.*\\]|setprocessor\\(",
+  "path": "/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo",
+  "output_mode": "content",
+  "glob": "*.{py,rst,md,toml}",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>6 lines</summary>
+
+```
+Output too large to read at once (72.3 KB). Saved to: /tmp/copilot-tool-output-1776909534384-nxu9an.txt
+Consider using tools like grep (for searching), head/tail (for viewing start/end), view with view_range (for specific sections), or jq (for JSON) to examine portions of the output.
+
+Preview (first 500 chars):
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/testing/benchmark.py:30:@pytest.fixture(params=[10, 100], ids="hooks={}".format)
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/testing/benchmark.py:31:def hooks(request: Any) -> list[object]:
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/testing/benchmark.py:32:    return [hook for i i
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 30s</sub>
+
+### ✅ `bash`
+
+**Run targeted tracer test in container**
+
+$ docker exec bugbash-be05e079 bash -lc 'cd /repo && python3 -m pytest testing/test_tracer.py::test_simple -xvs'
+
+<details>
+<summary>35 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.3, pluggy-0.1.dev1+g2a7fa51bb -- /usr/local/bin/python3
+cachedir: .pytest_cache
+benchmark: 5.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+rootdir: /repo
+configfile: tox.ini
+plugins: benchmark-5.2.3
+collecting ... collected 1 item
+
+testing/test_tracer.py::test_simple FAILED
+
+=================================== FAILURES ===================================
+_________________________________ test_simple __________________________________
+
+rootlogger = <pluggy._tracing.TagTracer object at 0x7c5cbbd2a5c0>
+
+    def test_simple(rootlogger: TagTracer) -> None:
+        log = rootlogger.get("pytest")
+        log("hello")
+        out: list[str] = []
+        rootlogger.setwriter(out.append)
+        log("world")
+        assert len(out) == 1
+        assert out[0] == "world [pytest]\n"
+        sublog = log.get("collection")
+        sublog("hello")
+>       assert out[1] == "hello [pytest:collection]\n"
+E       AssertionError: assert 'hello [pytest.collection]\n' == 'hello [pytest:collection]\n'
+E         
+E         - hello [pytest:collection]
+E         ?              ^
+E         + hello [pytest.collection]
+E         ?              ^
+
+testing/test_tracer.py:21: AssertionError
+=========================== short test summary info ============================
+FAILED testing/test_tracer.py::test_simple - AssertionError: assert 'hello [p...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+============================== 1 failed in 0.04s ===============================
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 36s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "set_tag_separator|tag_separator|setprocessor\\(|pytest:collection|pluginmanage:|\\[pytest:",
+  "path": "/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src",
+  "output_mode": "content",
+  "glob": "*.py",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>6 lines</summary>
+
+```
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py:25:        self.tag_separator: str = "."
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py:33:        Uses the configured tag_separator to join tag components.
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py:35:        return self.tag_separator.join(tags)
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py:70:    def set_tag_separator(self, separator: str) -> None:
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py:78:        self.tag_separator = separator
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py:80:    def setprocessor(self, tags: str | tuple[str, ...], processor: _Processor) -> None:
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 36s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/docs**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "set_tag_separator|tag_separator|pluginmanage:|pytest:collection",
+  "path": "/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/docs",
+  "output_mode": "content",
+  "glob": "*.rst",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+```
+No matches found.
+```
+
+
+---
+
+<sub>⏱️ 36s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/changelog**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "set_tag_separator|tag_separator",
+  "path": "/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/changelog",
+  "output_mode": "content",
+  "glob": "*.rst",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+```
+No matches found.
+```
+
+
+---
+
+<sub>⏱️ 42s</sub>
+
+### 💬 Copilot
+
+I’ve narrowed it to a backwards-compatibility regression in `TagTracer` itself, not in pytest’s tracing hooks. The minimal fix is to restore `":"` as the default display separator and keep the new configurability intact.
+
+---
+
+<sub>⏱️ 42s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py\n@@\n-        self.tag_separator: str = \".\"\n+        self.tag_separator: str = \":\"\n@@\n-        The default separator is ``\".\"``. The separator is only used\n+        The default separator is ``\":\"``. The separator is only used\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py
+```
+
+
+---
+
+<sub>⏱️ 50s</sub>
+
+### ✅ `bash`
+
+**Run tests, pre-commit, and show final diff in container**
+
+$ docker exec bugbash-be05e079 bash -lc 'cd /repo && python3 -m pytest testing/test_tracer.py::test_simple -xvs && python3 -m pytest && python3 -m pre_commit run -a && git --no-pager diff'
+
+<details>
+<summary>32 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.3, pluggy-0.1.dev1+g2a7fa51bb -- /usr/local/bin/python3
+cachedir: .pytest_cache
+benchmark: 5.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+rootdir: /repo
+configfile: tox.ini
+plugins: benchmark-5.2.3
+collecting ... collected 1 item
+
+testing/test_tracer.py::test_simple PASSED
+
+============================== 1 passed in 0.01s ===============================
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.3, pluggy-0.1.dev1+g2a7fa51bb
+benchmark: 5.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+rootdir: /repo
+configfile: tox.ini
+testpaths: testing
+plugins: benchmark-5.2.3
+collected 126 items
+
+testing/test_details.py ..........                                       [  7%]
+testing/test_helpers.py ......                                           [ 12%]
+testing/test_hookcaller.py ......................                        [ 30%]
+testing/test_invocations.py ...............                              [ 42%]
+testing/test_multicall.py ........................                       [ 61%]
+testing/test_pluginmanager.py .......................................... [ 94%]
+.                                                                        [ 95%]
+testing/test_result.py .                                                 [ 96%]
+testing/test_tracer.py ....                                              [ 99%]
+testing/test_warnings.py .                                               [100%]
+
+============================= 126 passed in 0.38s ==============================
+An error has occurred: FatalError: git failed. Is it installed, and are you in a Git repository directory?
+Check the log at /root/.cache/pre-commit/pre-commit.log
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 58s</sub>
+
+### 💬 Copilot
+
+The code change is done and the pytest coverage for it is clean. I hit an environment quirk with `pre-commit` inside the container not seeing Git metadata, so I’m finishing the diff from the repo checkout itself.
+
+---
+
+<sub>⏱️ 58s</sub>
+
+### ✅ `bash`
+
+**Run pre-commit on host and show final diff**
+
+$ cd /tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo && git rev-parse --show-toplevel && python3 -m pre_commit run -a && git --no-pager diff
+
+<details>
+<summary>9 lines</summary>
+
+```
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo
+Error processing line 1 of /usr/lib/python3/dist-packages/distutils-precedence.pth:
+
+  Traceback (most recent call last):
+    File "<frozen site>", line 201, in addpackage
+    File "<string>", line 1, in <module>
+  ModuleNotFoundError: No module named '_distutils_hack'
+
+Remainder of file ignored
+/usr/bin/python3: No module named pre_commit
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 5s</sub>
+
+### ✅ `bash`
+
+**Run pre-commit with uv and show final diff**
+
+$ cd /tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo && uv run pre-commit run -a && git --no-pager diff
+
+```
+bash: uv: command not found
+<exited with exit code 127>
+```
+
+
+---
+
+<sub>⏱️ 1m 5s</sub>
+
+### ✅ `bash`
+
+**Check git metadata visibility in container**
+
+$ docker exec bugbash-be05e079 bash -lc 'cd /repo && git rev-parse --is-inside-work-tree || true && ls -ad .git || true'
+
+<details>
+<summary>5 lines</summary>
+
+```
+fatal: detected dubious ownership in repository at '/repo'
+To add an exception for this directory, call:
+
+	git config --global --add safe.directory /repo
+.git
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 11s</sub>
+
+### 💬 Copilot
+
+The remaining issue was just Git’s safe-directory protection inside the container, not the code. I’m clearing that and then pulling the final patch from the checkout the prompt specified.
+
+---
+
+<sub>⏱️ 1m 55s</sub>
+
+### ✅ `bash`
+
+**Run pre-commit in container after trusting repo**
+
+$ docker exec bugbash-be05e079 bash -lc 'git config --global --add safe.directory /repo && cd /repo && python3 -m pre_commit run -a'
+
+<details>
+<summary>56 lines</summary>
+
+```
+[INFO] Initializing environment for https://github.com/astral-sh/ruff-pre-commit.
+[INFO] Initializing environment for https://github.com/PyCQA/autoflake.
+[INFO] Initializing environment for https://github.com/pre-commit/pre-commit-hooks.
+[WARNING] repo `https://github.com/pre-commit/pre-commit-hooks` uses deprecated stage names (commit, push) which will be removed in a future version.  Hint: often `pre-commit autoupdate --repo https://github.com/pre-commit/pre-commit-hooks` will fix this.  if it does not -- consider reporting an issue to that repo.
+[INFO] Initializing environment for https://github.com/pre-commit/pre-commit-hooks:flake8-typing-imports.
+[WARNING] repo `https://github.com/pre-commit/pre-commit-hooks` uses deprecated stage names (commit, push) which will be removed in a future version.  Hint: often `pre-commit autoupdate --repo https://github.com/pre-commit/pre-commit-hooks` will fix this.  if it does not -- consider reporting an issue to that repo.
+[INFO] Initializing environment for https://github.com/pre-commit/pygrep-hooks.
+[INFO] Initializing environment for https://github.com/asottile/pyupgrade.
+[INFO] Initializing environment for https://github.com/asottile/blacken-docs.
+[INFO] Initializing environment for https://github.com/asottile/blacken-docs:black==24.2.0.
+[INFO] Initializing environment for local:pygments,restructuredtext_lint.
+[INFO] Initializing environment for https://github.com/pre-commit/mirrors-mypy.
+[INFO] Initializing environment for https://github.com/pre-commit/mirrors-mypy:pytest.
+[INFO] Installing environment for https://github.com/astral-sh/ruff-pre-commit.
+[INFO] Once installed this environment will be reused.
+[INFO] This may take a few minutes...
+[INFO] Installing environment for https://github.com/PyCQA/autoflake.
+[INFO] Once installed this environment will be reused.
+[INFO] This may take a few minutes...
+[INFO] Installing environment for https://github.com/pre-commit/pre-commit-hooks.
+[INFO] Once installed this environment will be reused.
+[INFO] This may take a few minutes...
+[INFO] Installing environment for https://github.com/pre-commit/pre-commit-hooks.
+[INFO] Once installed this environment will be reused.
+[INFO] This may take a few minutes...
+[INFO] Installing environment for https://github.com/asottile/pyupgrade.
+[INFO] Once installed this environment will be reused.
+[INFO] This may take a few minutes...
+[INFO] Installing environment for https://github.com/asottile/blacken-docs.
+[INFO] Once installed this environment will be reused.
+[INFO] This may take a few minutes...
+[INFO] Installing environment for local.
+[INFO] Once installed this environment will be reused.
+[INFO] This may take a few minutes...
+[INFO] Installing environment for https://github.com/pre-commit/mirrors-mypy.
+[INFO] Once installed this environment will be reused.
+[INFO] This may take a few minutes...
+ruff check...............................................................Passed
+ruff format..............................................................Passed
+autoflake................................................................Passed
+Trim Trailing Whitespace.................................................Passed
+Fix End of Files.........................................................Failed
+- hook id: end-of-file-fixer
+- exit code: 1
+- files were modified by this hook
+
+Fixing case_metadata.json
+
+Flake8...................................................................Failed
+- hook id: flake8
+- exit code: 1
+
+src/pluggy/_tracing.py:63:66: E203 whitespace before ':'
+
+rst ``code`` is two backticks............................................Passed
+pyupgrade................................................................Passed
+blacken-docs.............................................................Passed
+rst......................................................................Passed
+mypy.....................................................................Passed
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 11s</sub>
+
+### ✅ `bash`
+
+**Show final git diff from repo**
+
+$ cd /tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo && git --no-pager diff
+
+<details>
+<summary>21 lines</summary>
+
+```diff
+diff --git a/src/pluggy/_tracing.py b/src/pluggy/_tracing.py
+index f59118d..202e6ab 100644
+--- a/src/pluggy/_tracing.py
++++ b/src/pluggy/_tracing.py
+@@ -22,7 +22,7 @@ class TagTracer:
+         self._stats_enabled: bool = False
+         self._history: list[tuple[tuple[str, ...], str]] = []
+         self._history_size: int = 0
+-        self.tag_separator: str = "."
++        self.tag_separator: str = ":"
+ 
+     def get(self, name: str) -> TagTracerSub:
+         return TagTracerSub(self, (name,))
+@@ -70,7 +70,7 @@ class TagTracer:
+     def set_tag_separator(self, separator: str) -> None:
+         """Set the separator used when formatting tags in trace output.
+ 
+-        The default separator is ``"."``. The separator is only used
++        The default separator is ``":"``. The separator is only used
+         for display formatting; processor tag matching is unaffected.
+         """
+         if not separator:
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 0s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py.**
+
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py (lines 54-66)
+
+<details>
+<summary>13 lines</summary>
+
+```
+54.     def _processmessage(self, tags: tuple[str, ...], args: tuple[object, ...]) -> None:
+55.         if self._stats_enabled:
+56.             self._stats[tags] = self._stats.get(tags, 0) + 1
+57.         if self._writer is not None and args:
+58.             self._writer(self._format_message(tags, args))
+59.         if self._history_size > 0 and args:
+60.             formatted = self._format_message(tags, args)
+61.             self._history.append((tags, formatted))
+62.             if len(self._history) > self._history_size:
+63.                 self._history = self._history[-self._history_size :]
+64.         if processor := self._tags2proc.get(tags):
+65.             processor(tags, args)
+66.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 1s</sub>
+
+### ✅ `bash`
+
+**Inspect diffs after pre-commit**
+
+$ cd /tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo && git --no-pager diff -- case_metadata.json src/pluggy/_tracing.py
+
+<details>
+<summary>32 lines</summary>
+
+```diff
+diff --git a/case_metadata.json b/case_metadata.json
+index 7d7d83d..53ea4f6 100644
+--- a/case_metadata.json
++++ b/case_metadata.json
+@@ -156,4 +156,4 @@
+   "labels": {
+     "category": "Data Handling & Transformation"
+   }
+-}
+\ No newline at end of file
++}
+diff --git a/src/pluggy/_tracing.py b/src/pluggy/_tracing.py
+index f59118d..202e6ab 100644
+--- a/src/pluggy/_tracing.py
++++ b/src/pluggy/_tracing.py
+@@ -22,7 +22,7 @@ class TagTracer:
+         self._stats_enabled: bool = False
+         self._history: list[tuple[tuple[str, ...], str]] = []
+         self._history_size: int = 0
+-        self.tag_separator: str = "."
++        self.tag_separator: str = ":"
+ 
+     def get(self, name: str) -> TagTracerSub:
+         return TagTracerSub(self, (name,))
+@@ -70,7 +70,7 @@ class TagTracer:
+     def set_tag_separator(self, separator: str) -> None:
+         """Set the separator used when formatting tags in trace output.
+ 
+-        The default separator is ``"."``. The separator is only used
++        The default separator is ``":"``. The separator is only used
+         for display formatting; processor tag matching is unaffected.
+         """
+         if not separator:
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 13s</sub>
+
+### 💬 Copilot
+
+Pre-commit exposed one style issue already sitting in `_tracing.py` and added an irrelevant EOF newline to `case_metadata.json`. I’m cleaning both so the final patch stays surgical and the repo is green.
+
+---
+
+<sub>⏱️ 2m 13s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py\n@@\n-                self._history = self._history[-self._history_size :]\n+                self._history = self._history[-self._history_size:]\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py
+```
+
+
+---
+
+<sub>⏱️ 2m 21s</sub>
+
+### ✅ `bash`
+
+**Revert unintended EOF newline change**
+
+$ cd /tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo && truncate -s -1 case_metadata.json && git --no-pager diff -- case_metadata.json
+
+```
+
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 2m 24s</sub>
+
+### ✅ `bash`
+
+**Re-run tests and pre-commit in container**
+
+$ docker exec bugbash-be05e079 bash -lc 'git config --global --add safe.directory /repo && cd /repo && python3 -m pytest testing/test_tracer.py::test_simple -xvs && python3 -m pytest && python3 -m pre_commit run -a'
+
+<details>
+<summary>51 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.3, pluggy-0.1.dev1+g2a7fa51bb -- /usr/local/bin/python3
+cachedir: .pytest_cache
+benchmark: 5.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+rootdir: /repo
+configfile: tox.ini
+plugins: benchmark-5.2.3
+collecting ... collected 1 item
+
+testing/test_tracer.py::test_simple PASSED
+
+============================== 1 passed in 0.01s ===============================
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.3, pluggy-0.1.dev1+g2a7fa51bb
+benchmark: 5.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+rootdir: /repo
+configfile: tox.ini
+testpaths: testing
+plugins: benchmark-5.2.3
+collected 126 items
+
+testing/test_details.py ..........                                       [  7%]
+testing/test_helpers.py ......                                           [ 12%]
+testing/test_hookcaller.py ......................                        [ 30%]
+testing/test_invocations.py ...............                              [ 42%]
+testing/test_multicall.py ........................                       [ 61%]
+testing/test_pluginmanager.py .......................................... [ 94%]
+.                                                                        [ 95%]
+testing/test_result.py .                                                 [ 96%]
+testing/test_tracer.py ....                                              [ 99%]
+testing/test_warnings.py .                                               [100%]
+
+============================= 126 passed in 0.18s ==============================
+ruff check...............................................................Passed
+ruff format..............................................................Failed
+- hook id: ruff-format
+- files were modified by this hook
+
+1 file reformatted, 28 files left unchanged
+
+autoflake................................................................Passed
+Trim Trailing Whitespace.................................................Passed
+Fix End of Files.........................................................Failed
+- hook id: end-of-file-fixer
+- exit code: 1
+- files were modified by this hook
+
+Fixing case_metadata.json
+
+Flake8...................................................................Failed
+- hook id: flake8
+- exit code: 1
+
+src/pluggy/_tracing.py:63:66: E203 whitespace before ':'
+
+rst ``code`` is two backticks............................................Passed
+pyupgrade................................................................Passed
+blacken-docs.............................................................Passed
+rst......................................................................Passed
+mypy.....................................................................Passed
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 31s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py.**
+
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py (lines 58-65)
+
+<details>
+<summary>8 lines</summary>
+
+```
+58.             self._writer(self._format_message(tags, args))
+59.         if self._history_size > 0 and args:
+60.             formatted = self._format_message(tags, args)
+61.             self._history.append((tags, formatted))
+62.             if len(self._history) > self._history_size:
+63.                 self._history = self._history[-self._history_size :]
+64.         if processor := self._tags2proc.get(tags):
+65.             processor(tags, args)
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 31s</sub>
+
+### ✅ `bash`
+
+**Inspect current tracer file and diff after hooks**
+
+$ cd /tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo && git --no-pager diff -- src/pluggy/_tracing.py case_metadata.json && sed -n '58,65p' src/pluggy/_tracing.py
+
+<details>
+<summary>40 lines</summary>
+
+```diff
+diff --git a/case_metadata.json b/case_metadata.json
+index 7d7d83d..53ea4f6 100644
+--- a/case_metadata.json
++++ b/case_metadata.json
+@@ -156,4 +156,4 @@
+   "labels": {
+     "category": "Data Handling & Transformation"
+   }
+-}
+\ No newline at end of file
++}
+diff --git a/src/pluggy/_tracing.py b/src/pluggy/_tracing.py
+index f59118d..202e6ab 100644
+--- a/src/pluggy/_tracing.py
++++ b/src/pluggy/_tracing.py
+@@ -22,7 +22,7 @@ class TagTracer:
+         self._stats_enabled: bool = False
+         self._history: list[tuple[tuple[str, ...], str]] = []
+         self._history_size: int = 0
+-        self.tag_separator: str = "."
++        self.tag_separator: str = ":"
+ 
+     def get(self, name: str) -> TagTracerSub:
+         return TagTracerSub(self, (name,))
+@@ -70,7 +70,7 @@ class TagTracer:
+     def set_tag_separator(self, separator: str) -> None:
+         """Set the separator used when formatting tags in trace output.
+ 
+-        The default separator is ``"."``. The separator is only used
++        The default separator is ``":"``. The separator is only used
+         for display formatting; processor tag matching is unaffected.
+         """
+         if not separator:
+            self._writer(self._format_message(tags, args))
+        if self._history_size > 0 and args:
+            formatted = self._format_message(tags, args)
+            self._history.append((tags, formatted))
+            if len(self._history) > self._history_size:
+                self._history = self._history[-self._history_size :]
+        if processor := self._tags2proc.get(tags):
+            processor(tags, args)
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 37s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py\n@@\n-                self._history = self._history[-self._history_size :]\n+                self._history = self._history[-self._history_size:]\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py
+```
+
+
+---
+
+<sub>⏱️ 2m 41s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py.**
+
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py (lines 60-64)
+
+```
+60.             formatted = self._format_message(tags, args)
+61.             self._history.append((tags, formatted))
+62.             if len(self._history) > self._history_size:
+63.                 self._history = self._history[-self._history_size:]
+64.         if processor := self._tags2proc.get(tags):
+```
+
+
+---
+
+<sub>⏱️ 2m 41s</sub>
+
+### ✅ `bash`
+
+**Confirm slice spacing change**
+
+$ cd /tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo && sed -n '60,64p' src/pluggy/_tracing.py
+
+<details>
+<summary>6 lines</summary>
+
+```
+formatted = self._format_message(tags, args)
+            self._history.append((tags, formatted))
+            if len(self._history) > self._history_size:
+                self._history = self._history[-self._history_size:]
+        if processor := self._tags2proc.get(tags):
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 59s</sub>
+
+### 💬 Copilot
+
+I’m keeping the final patch to the actual regression only. The repo hook wants to normalize an unrelated metadata file, so I’ve dropped that incidental change and am leaving just the tracer fix in the diff.
+
+---
+
+<sub>⏱️ 3m 0s</sub>
+
+### ✅ `bash`
+
+**Keep diff limited to tracer fix**
+
+$ cd /tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo && truncate -s -1 case_metadata.json && git --no-pager diff -- case_metadata.json src/pluggy/_tracing.py
+
+<details>
+<summary>29 lines</summary>
+
+```diff
+diff --git a/src/pluggy/_tracing.py b/src/pluggy/_tracing.py
+index f59118d..d2c2e03 100644
+--- a/src/pluggy/_tracing.py
++++ b/src/pluggy/_tracing.py
+@@ -22,7 +22,7 @@ class TagTracer:
+         self._stats_enabled: bool = False
+         self._history: list[tuple[tuple[str, ...], str]] = []
+         self._history_size: int = 0
+-        self.tag_separator: str = "."
++        self.tag_separator: str = ":"
+ 
+     def get(self, name: str) -> TagTracerSub:
+         return TagTracerSub(self, (name,))
+@@ -60,7 +60,7 @@ class TagTracer:
+             formatted = self._format_message(tags, args)
+             self._history.append((tags, formatted))
+             if len(self._history) > self._history_size:
+-                self._history = self._history[-self._history_size :]
++                self._history = self._history[-self._history_size:]
+         if processor := self._tags2proc.get(tags):
+             processor(tags, args)
+ 
+@@ -70,7 +70,7 @@ class TagTracer:
+     def set_tag_separator(self, separator: str) -> None:
+         """Set the separator used when formatting tags in trace output.
+ 
+-        The default separator is ``"."``. The separator is only used
++        The default separator is ``":"``. The separator is only used
+         for display formatting; processor tag matching is unaffected.
+         """
+         if not separator:
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 3m 0s</sub>
+
+### ✅ `bash`
+
+**Re-run tracer test and full pytest in container**
+
+$ docker exec bugbash-be05e079 bash -lc 'cd /repo && python3 -m pytest testing/test_tracer.py::test_simple -xvs && python3 -m pytest'
+
+<details>
+<summary>30 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.3, pluggy-0.1.dev1+g2a7fa51bb -- /usr/local/bin/python3
+cachedir: .pytest_cache
+benchmark: 5.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+rootdir: /repo
+configfile: tox.ini
+plugins: benchmark-5.2.3
+collecting ... collected 1 item
+
+testing/test_tracer.py::test_simple PASSED
+
+============================== 1 passed in 0.01s ===============================
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.3, pluggy-0.1.dev1+g2a7fa51bb
+benchmark: 5.2.3 (defaults: timer=time.perf_counter disable_gc=False min_rounds=5 min_time=0.000005 max_time=1.0 calibration_precision=10 warmup=False warmup_iterations=100000)
+rootdir: /repo
+configfile: tox.ini
+testpaths: testing
+plugins: benchmark-5.2.3
+collected 126 items
+
+testing/test_details.py ..........                                       [  7%]
+testing/test_helpers.py ......                                           [ 12%]
+testing/test_hookcaller.py ......................                        [ 30%]
+testing/test_invocations.py ...............                              [ 42%]
+testing/test_multicall.py ........................                       [ 61%]
+testing/test_pluginmanager.py .......................................... [ 94%]
+.                                                                        [ 95%]
+testing/test_result.py .                                                 [ 96%]
+testing/test_tracer.py ....                                              [ 99%]
+testing/test_warnings.py .                                               [100%]
+
+============================= 126 passed in 0.19s ==============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 3m 8s</sub>
+
+### ✅ `bash`
+
+**Run pre-commit on changed file in container**
+
+$ docker exec bugbash-be05e079 bash -lc 'git config --global --add safe.directory /repo && cd /repo && python3 -m pre_commit run --files src/pluggy/_tracing.py'
+
+<details>
+<summary>18 lines</summary>
+
+```
+ruff check...............................................................Passed
+ruff format..............................................................Failed
+- hook id: ruff-format
+- files were modified by this hook
+
+1 file reformatted
+
+autoflake................................................................Passed
+Trim Trailing Whitespace.................................................Passed
+Fix End of Files.........................................................Passed
+Flake8...................................................................Failed
+- hook id: flake8
+- exit code: 1
+
+src/pluggy/_tracing.py:63:66: E203 whitespace before ':'
+
+rst ``code`` is two backticks........................(no files to check)Skipped
+pyupgrade................................................................Passed
+blacken-docs.............................................................Passed
+rst..................................................(no files to check)Skipped
+mypy.....................................................................Passed
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 3m 7s</sub>
+
+### ✅ `bash`
+
+**Capture final patch diff**
+
+$ cd /tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo && git --no-pager diff
+
+<details>
+<summary>29 lines</summary>
+
+```diff
+diff --git a/src/pluggy/_tracing.py b/src/pluggy/_tracing.py
+index f59118d..d2c2e03 100644
+--- a/src/pluggy/_tracing.py
++++ b/src/pluggy/_tracing.py
+@@ -22,7 +22,7 @@ class TagTracer:
+         self._stats_enabled: bool = False
+         self._history: list[tuple[tuple[str, ...], str]] = []
+         self._history_size: int = 0
+-        self.tag_separator: str = "."
++        self.tag_separator: str = ":"
+ 
+     def get(self, name: str) -> TagTracerSub:
+         return TagTracerSub(self, (name,))
+@@ -60,7 +60,7 @@ class TagTracer:
+             formatted = self._format_message(tags, args)
+             self._history.append((tags, formatted))
+             if len(self._history) > self._history_size:
+-                self._history = self._history[-self._history_size :]
++                self._history = self._history[-self._history_size:]
+         if processor := self._tags2proc.get(tags):
+             processor(tags, args)
+ 
+@@ -70,7 +70,7 @@ class TagTracer:
+     def set_tag_separator(self, separator: str) -> None:
+         """Set the separator used when formatting tags in trace output.
+ 
+-        The default separator is ``"."``. The separator is only used
++        The default separator is ``":"``. The separator is only used
+         for display formatting; processor tag matching is unaffected.
+         """
+         if not separator:
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 3m 14s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/pyproject.toml.**
+
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/pyproject.toml (lines 1-220)
+
+<details>
+<summary>133 lines</summary>
+
+```
+1. [build-system]
+2. requires = [
+3.   "setuptools>=65.0",
+4.   "setuptools-scm[toml]>=8.0",
+5. ]
+6. build-backend = "setuptools.build_meta"
+7. 
+8. [project]
+9. name = "pluggy"
+10. license = {text = "MIT"}
+11. authors = [{name = "Holger Krekel"}]
+12. maintainers = [{name="pytest core team", email="core@pytest.org"}]
+13. classifiers = [
+14.   "Development Status :: 6 - Mature",
+15.   "Intended Audience :: Developers",
+16.   "License :: OSI Approved :: MIT License",
+17.   "Operating System :: POSIX",
+18.   "Operating System :: Microsoft :: Windows",
+19.   "Operating System :: MacOS :: MacOS X",
+20.   "Topic :: Software Development :: Testing",
+21.   "Topic :: Software Development :: Libraries",
+22.   "Topic :: Utilities",
+23.   "Programming Language :: Python :: Implementation :: CPython",
+24.   "Programming Language :: Python :: Implementation :: PyPy",
+25.   "Programming Language :: Python :: 3",
+26.   "Programming Language :: Python :: 3 :: Only",
+27.   "Programming Language :: Python :: 3.10",
+28.   "Programming Language :: Python :: 3.11",
+29.   "Programming Language :: Python :: 3.12",
+30.   "Programming Language :: Python :: 3.13",
+31.   "Programming Language :: Python :: 3.14",
+32. ]
+33. description = "plugin and hook calling mechanisms for python"
+34. readme = {file = "README.rst", content-type = "text/x-rst"}
+35. requires-python = ">=3.10"
+36. 
+37. dynamic = ["version"]
+38. [dependency-groups]
+39. dev = ["pre-commit", "tox"]
+40. testing = ["pytest", "pytest-benchmark", "coverage"]
+41. 
+42. 
+43. [tool.setuptools]
+44. packages = ["pluggy"]
+45. package-dir =  {""="src"}
+46. package-data = {"pluggy" = ["py.typed"]}
+47. 
+48. 
+49. [tool.ruff.lint]
+50. extend-select = [
+51.   "I",  # isort
+52.   "F","E", "W",
+53.   "UP", "ANN",
+54. ]
+55. extend-ignore = ["ANN401"]
+56. 
+57. [tool.ruff.lint.extend-per-file-ignores]
+58. "testing/*.py" = ["ANN001", "ANN002", "ANN003",  "ANN201", "ANN202","ANN204" ,]
+59. "docs/*.py" = ["ANN001", "ANN002", "ANN003",  "ANN201", "ANN202","ANN204" ,]
+60. 
+61. [tool.ruff.lint.isort]
+62. force-single-line = true
+63. combine-as-imports = true
+64. force-sort-within-sections = true
+65. order-by-type = false
+66. known-local-folder = ["pluggy"]
+67. lines-after-imports = 2
+68. 
+69. [tool.setuptools_scm]
+70. 
+71. [tool.uv]
+72. default-groups = ["dev", "testing"]
+73. 
+74. [tool.towncrier]
+75. package = "pluggy"
+76. package_dir = "src/pluggy"
+77. filename = "CHANGELOG.rst"
+78. directory = "changelog/"
+79. title_format = "pluggy {version} ({project_date})"
+80. template = "changelog/_template.rst"
+81. 
+82.   [[tool.towncrier.type]]
+83.   directory = "removal"
+84.   name = "Deprecations and Removals"
+85.   showcontent = true
+86. 
+87.   [[tool.towncrier.type]]
+88.   directory = "feature"
+89.   name = "Features"
+90.   showcontent = true
+91. 
+92.   [[tool.towncrier.type]]
+93.   directory = "bugfix"
+94.   name = "Bug Fixes"
+95.   showcontent = true
+96. 
+97.   [[tool.towncrier.type]]
+98.   directory = "vendor"
+99.   name = "Vendored Libraries"
+100.   showcontent = true
+101. 
+102.   [[tool.towncrier.type]]
+103.   directory = "doc"
+104.   name = "Improved Documentation"
+105.   showcontent = true
+106. 
+107.   [[tool.towncrier.type]]
+108.   directory = "trivial"
+109.   name = "Trivial/Internal Changes"
+110.   showcontent = true
+111. 
+112. [tool.mypy]
+113. mypy_path = "src"
+114. check_untyped_defs = true
+115. # Hopefully we can set this someday!
+116. # disallow_any_expr = true
+117. disallow_any_generics = true
+118. disallow_any_unimported = true
+119. disallow_subclassing_any = true
+120. disallow_untyped_calls = true
+121. disallow_untyped_decorators = true
+122. ignore_missing_imports = true
+123. implicit_reexport = false
+124. no_implicit_optional = true
+125. show_error_codes = true
+126. strict_equality = true
+127. strict_optional = true
+128. warn_redundant_casts = true
+129. warn_return_any = true
+130. warn_unreachable = true
+131. warn_unused_configs = true
+132. warn_unused_ignores = true
+133.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 3m 14s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/.pre-commit-config.yaml.**
+
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/.pre-commit-config.yaml (lines 1-260)
+
+<details>
+<summary>52 lines</summary>
+
+```
+1. repos:
+2. - repo: https://github.com/astral-sh/ruff-pre-commit
+3.   rev: "v0.15.11"
+4.   hooks:
+5.     - id: ruff-check
+6.       args: ["--fix"]
+7.     - id: ruff-format
+8. -   repo: https://github.com/PyCQA/autoflake
+9.     rev: v2.3.3
+10.     hooks:
+11.     -   id: autoflake
+12.         name: autoflake
+13.         args: ["--in-place", "--remove-unused-variables", "--remove-all-unused-imports"]
+14.         language: python
+15.         files: \.py$
+16. -   repo: https://github.com/pre-commit/pre-commit-hooks
+17.     rev: v2.1.0
+18.     hooks:
+19.     -   id: trailing-whitespace
+20.     -   id: end-of-file-fixer
+21.     -   id: flake8
+22.         additional_dependencies: [flake8-typing-imports]
+23. -   repo: https://github.com/pre-commit/pygrep-hooks
+24.     rev: v1.10.0
+25.     hooks:
+26.     -   id: rst-backticks
+27. -   repo: https://github.com/asottile/pyupgrade
+28.     rev: v3.21.2
+29.     hooks:
+30.     -   id: pyupgrade
+31.         args: [--py310-plus]
+32. -   repo: https://github.com/asottile/blacken-docs
+33.     rev: 1.20.0
+34.     hooks:
+35.     -   id: blacken-docs
+36.         additional_dependencies: [black==24.2.0]
+37. -   repo: local
+38.     hooks:
+39.     -   id: rst
+40.         name: rst
+41.         entry: rst-lint
+42.         files: ^(HOWTORELEASE.rst|README.rst)$
+43.         language: python
+44.         additional_dependencies: [pygments, restructuredtext_lint]
+45. -   repo: https://github.com/pre-commit/mirrors-mypy
+46.     rev: v1.20.1
+47.     hooks:
+48.     -   id: mypy
+49.         files: ^(src/|testing/)
+50.         args: []
+51.         additional_dependencies: [pytest]
+52.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 3m 14s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/tox.ini.**
+
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/tox.ini (lines 1-220)
+
+<details>
+<summary>56 lines</summary>
+
+```
+1. [tox]
+2. envlist=docs,py{310,311,312,313,314,py3},py{310}-pytestmain
+3. 
+4. [testenv]
+5. commands=
+6.   {env:_PLUGGY_TOX_CMD:pytest} {posargs}
+7.   coverage: coverage report -m
+8.   coverage: coverage xml
+9. setenv=
+10.   _PYTEST_SETUP_SKIP_PLUGGY_DEP=1
+11.   coverage: _PLUGGY_TOX_CMD=coverage run -m pytest
+12. dependency_groups=testing
+13. deps=
+14.   coverage: coverage
+15.   pytestmain: git+https://github.com/pytest-dev/pytest.git@main
+16. 
+17. [testenv:benchmark]
+18. commands=pytest {posargs:testing/benchmark.py}
+19. deps=
+20.   pytest
+21.   pytest-benchmark
+22. 
+23. [testenv:docs]
+24. deps =
+25.     -r{toxinidir}/docs/requirements.txt
+26. commands =
+27.   python scripts/towncrier-draft-to-file.py
+28.   # the '-t changelog_towncrier_draft' tags makes sphinx include the draft
+29.   # changelog in the docs; this does not happen on ReadTheDocs because it uses
+30.   # the standard sphinx command so the 'changelog_towncrier_draft' is never set there
+31.   sphinx-build -W -b html {toxinidir}/docs {toxinidir}/build/html-docs -t changelog_towncrier_draft {posargs:}
+32. 
+33. [pytest]
+34. minversion=8.0
+35. testpaths = testing
+36. #--pyargs --doctest-modules --ignore=.tox
+37. addopts=-r a
+38. filterwarnings =
+39.   error
+40. 
+41. [flake8]
+42. max-line-length=99
+43. min-python-version = 3.10
+44. 
+45. [testenv:release]
+46. description = do a release, required posarg of the version number
+47. basepython = python3
+48. skipsdist = True
+49. usedevelop = True
+50. passenv = *
+51. deps =
+52.     colorama
+53.     gitpython
+54.     towncrier
+55. commands = python scripts/release.py {posargs}
+56.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 3m 24s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py.**
+
+/tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo/src/pluggy/_tracing.py (lines 60-64)
+
+```
+60.             formatted = self._format_message(tags, args)
+61.             self._history.append((tags, formatted))
+62.             if len(self._history) > self._history_size:
+63.                 self._history = self._history[-self._history_size :]
+64.         if processor := self._tags2proc.get(tags):
+```
+
+
+---
+
+<sub>⏱️ 3m 24s</sub>
+
+### ✅ `bash`
+
+**Check final working tree state**
+
+$ cd /tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_gpt-5.4_5vqdiklb/repo && git --no-pager diff -- src/pluggy/_tracing.py case_metadata.json
+
+<details>
+<summary>21 lines</summary>
+
+```diff
+diff --git a/src/pluggy/_tracing.py b/src/pluggy/_tracing.py
+index f59118d..202e6ab 100644
+--- a/src/pluggy/_tracing.py
++++ b/src/pluggy/_tracing.py
+@@ -22,7 +22,7 @@ class TagTracer:
+         self._stats_enabled: bool = False
+         self._history: list[tuple[tuple[str, ...], str]] = []
+         self._history_size: int = 0
+-        self.tag_separator: str = "."
++        self.tag_separator: str = ":"
+ 
+     def get(self, name: str) -> TagTracerSub:
+         return TagTracerSub(self, (name,))
+@@ -70,7 +70,7 @@ class TagTracer:
+     def set_tag_separator(self, separator: str) -> None:
+         """Set the separator used when formatting tags in trace output.
+ 
+-        The default separator is ``"."``. The separator is only used
++        The default separator is ``":"``. The separator is only used
+         for display formatting; processor tag matching is unaffected.
+         """
+         if not separator:
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 3m 30s</sub>
+
+### 💬 Copilot
+
+Fixed the regression in `src/pluggy/_tracing.py`: `TagTracer` now defaults back to `":"` for formatted tag output, so trace messages again render hierarchies like `[pytest:collection]` instead of `[pytest.collection]`. I also updated the `set_tag_separator` docstring so it matches the restored default while keeping the configurable separator support in place.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>

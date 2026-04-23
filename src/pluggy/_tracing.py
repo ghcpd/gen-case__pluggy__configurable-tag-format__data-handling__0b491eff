@@ -22,7 +22,7 @@ class TagTracer:
         self._stats_enabled: bool = False
         self._history: list[tuple[tuple[str, ...], str]] = []
         self._history_size: int = 0
-        self.tag_separator: str = "."
+        self.tag_separator: str = ":"
 
     def get(self, name: str) -> TagTracerSub:
         return TagTracerSub(self, (name,))
@@ -70,7 +70,7 @@ class TagTracer:
     def set_tag_separator(self, separator: str) -> None:
         """Set the separator used when formatting tags in trace output.
 
-        The default separator is ``"."``. The separator is only used
+        The default separator is ``":"``. The separator is only used
         for display formatting; processor tag matching is unaffected.
         """
         if not separator:
