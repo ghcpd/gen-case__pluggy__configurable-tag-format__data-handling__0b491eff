@@ -1,0 +1,50 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: pytest-dev/pluggy
+- Local repo: /tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_claude-sonnet-4.6_kicp4yfz/repo  (read & edit files here)
+- Docker container: bugbash-5456101d  (test here, repo mounted at /repo)
+
+## Problem Statement
+## Trace output formatting broken after upgrade
+
+Hi, I just upgraded to the latest version of pluggy and noticed that the debug trace output from my pytest plugin framework looks different than before.
+
+I have a setup where I capture trace output to verify that my plugin hooks are firing correctly. After upgrading, all my trace log assertions started failing. The trace messages used to show the tag hierarchy with colons separating the components (like how you'd expect namespaced identifiers), but now they seem to use dots instead.
+
+For example, when I set up tracing on my plugin manager and watch the output, messages that should look like they have a hierarchical path with colon delimiters now show up with period delimiters. It's subtle but it breaks all my downstream log parsing scripts that split on the colon character to extract tag levels.
+
+I'm running Python 3.11 on Ubuntu 22.04. I upgraded from pluggy 1.4.0 to the latest dev version. I haven't changed anything else in my environment.
+
+My guess is that maybe something changed in the string formatting or maybe a dependency updated that changed how sequences are joined? Or possibly some localization/encoding thing? Not sure.
+
+This is blocking my CI pipeline because I have health checks that grep through the trace logs looking for specific patterns and they all fail now. Would appreciate any guidance on whether this is intentional or a regression.
+
+## Setup (if needed)
+```bash
+docker exec bugbash-5456101d bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_claude-sonnet-4.6_kicp4yfz/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-5456101d bash -c "cd /repo && python3 -m pytest testing/test_tracer.py::test_simple -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_claude-sonnet-4.6_kicp4yfz/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_claude-sonnet-4.6_kicp4yfz/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-5456101d bash -c "cd /repo && python3 -m pytest testing/test_tracer.py::test_simple -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__pluggy__configurable-tag-format__data-handling__0b491eff_claude-sonnet-4.6_kicp4yfz/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.
